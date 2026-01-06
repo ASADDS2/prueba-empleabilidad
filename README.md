@@ -1,112 +1,113 @@
 # Project Management System
 
-Sistema de Gestión de Proyectos y Tareas con Arquitectura Hexagonal
+Project and Task Management System with Hexagonal Architecture.
 
-## Tecnologías
+## Technologies
 
-- **Backend**: Java 21, Spring Boot 3.5
-- **Arquitectura**: Hexagonal (Ports & Adapters)
-- **Base de Datos**: MySQL 8.0
-- **Seguridad**: JWT (JSON Web Tokens)
-- **Documentación**: Swagger/OpenAPI
-- **Observabilidad**: Prometheus + Grafana
+- **Backend**: Java 21, Spring Boot 3.2.1
+- **Architecture**: Hexagonal (Ports & Adapters)
+- **Database**: MySQL 8.0
+- **Security**: JWT (JSON Web Tokens)
+- **Documentation**: Swagger/OpenAPI
+- **Observability**: Prometheus + Grafana
 - **Testing**: JUnit 5 + Mockito
-- **Frontend**: Angular
-- **Containerización**: Docker + Docker Compose
+- **Frontend**: Angular 19
+- **Containerization**: Docker + Docker Compose
 
-## Características
+## Features
 
-### Reglas de Negocio
-1. Un proyecto solo puede activarse si tiene al menos una tarea activa
-2. Solo el propietario puede modificar un proyecto o sus tareas (403 Forbidden)
-3. Una tarea completada no puede modificarse
-4. Todas las eliminaciones son lógicas (soft delete)
-5. La activación de proyectos y finalización de tareas generan auditoría y notificación
+### Business Rules
+1. A project can only be activated if it has at least one active task.
+2. Only the owner can modify a project or its tasks (403 Forbidden).
+3. A completed task cannot be modified.
+4. All deletions are logical (soft delete).
+5. Project activation and task completion generate audit logs and notifications.
 
 ### API Endpoints
 
-**Autenticación** (sin JWT)
-- `POST /api/auth/register` - Registrar usuario
-- `POST /api/auth/login` - Iniciar sesión
+**Authentication** (Public)
+- `POST /api/auth/register` - Register user
+- `POST /api/auth/login` - Login
 
-**Proyectos** (requiere JWT)
-- `POST /api/projects` - Crear proyecto
-- `GET /api/projects` - Listar proyectos
-- `PATCH /api/projects/{id}/activate` - Activar proyecto
+**Projects** (Requires JWT)
+- `POST /api/projects` - Create project
+- `GET /api/projects` - List projects
+- `PATCH /api/projects/{id}/activate` - Activate project
 
-**Tareas** (requiere JWT)
-- `POST /api/projects/{projectId}/tasks` - Crear tarea
-- `GET /api/projects/{projectId}/tasks` - Listar tareas
-- `PATCH /api/tasks/{id}/complete` - Completar tarea
+**Tasks** (Requires JWT)
+- `POST /api/projects/{projectId}/tasks` - Create task
+- `GET /api/projects/{projectId}/tasks` - List tasks
+- `PATCH /api/tasks/{id}/complete` - Complete task
 
-## Inicio Rápido
+## Quick Start
 
-### Con Docker (Recomendado)
+### With Docker (Recommended)
 
 ```bash
-# Dar permisos a los scripts
+# Give permissions to scripts
 chmod +x start.sh stop.sh logs.sh
 
-# Iniciar aplicación
+# Start application
 ./start.sh
 
-# Ver logs
+# View logs
 ./logs.sh
 
-# Detener aplicación
+# Stop application
 ./stop.sh
 ```
 
-### Sin Docker
+### Without Docker
 
 ```bash
-# Ejecutar tests
+# Run tests
 ./mvnw test
 
-# Empaquetar aplicación
+# Package application
 ./mvnw package
 
-# Ejecutar aplicación
+# Run application
 ./mvnw spring-boot:run
 ```
 
-## Acceso a Servicios
+## Service Access
 
+- **Frontend**: http://localhost
 - **Backend API**: http://localhost:8080
 - **Swagger UI**: http://localhost:8080/swagger-ui.html
 - **Actuator**: http://localhost:8080/actuator
 - **Prometheus**: http://localhost:9090
-- **Grafana**: http://localhost:3000 (usuario: admin, contraseña: admin)
+- **Grafana**: http://localhost:3000 (user: admin, pass: admin)
 
-## Arquitectura Hexagonal
+## Hexagonal Architecture
 
 ```
-domain/                 # Lógica de negocio pura (sin dependencias de frameworks)
-├── model/             # Modelos de dominio
+domain/                 # Pure business logic (no framework dependencies)
+├── model/             # Domain models
 ├── ports/
-│   ├── in/           # Casos de uso (interfaces)
-│   └── out/          # Puertos de salida (repositorios, servicios)
-└── exception/        # Excepciones de dominio
+│   ├── in/           # Use cases (interfaces)
+│   └── out/          # Output ports (repositories, services)
+└── exception/        # Domain exceptions
 
-application/           # Implementación de casos de uso
-└── usecases/         # Lógica de negocio
+application/           # Use case implementation
+└── usecases/         # Business logic
 
-infrastructure/        # Adapters y detalles técnicos
-├── adapters/         # Implementaciones de puertos de salida
-├── config/           # Configuración de Spring
-├── controllers/      # Controladores REST
-├── entities/         # Entidades JPA
-├── repositories/     # Repositorios Spring Data
-├── services/         # Servicios de infraestructura (JWT)
-├── filters/          # Filtros (autenticación)
+infrastructure/        # Adapters and technical details
+├── adapters/         # Output port implementations
+├── config/           # Spring configuration
+├── controllers/      # REST controllers
+├── entities/         # JPA entities
+├── repositories/     # Spring Data repositories
+├── services/         # Infrastructure services (JWT)
+├── filters/          # Filters (authentication)
 └── web/
-    ├── dto/         # DTOs de request/response
-    └── advice/      # Manejo global de excepciones
+    ├── dto/         # Request/Response DTOs
+    └── advice/      # Global exception handling
 ```
 
 ## Tests
 
-Se incluyen 5 tests unitarios obligatorios:
+Includes 5 mandatory unit tests:
 
 1. `ActivateProject_WithTasks_ShouldSucceed`
 2. `ActivateProject_WithoutTasks_ShouldFail`
@@ -115,35 +116,35 @@ Se incluyen 5 tests unitarios obligatorios:
 5. `CompleteTask_ShouldGenerateAuditAndNotification`
 
 ```bash
-# Ejecutar tests
+# Run tests
 ./mvnw test
 
-# Ver reporte de cobertura
+# View coverage report
 ./mvnw jacoco:report
 ```
 
-## Frontend Angular
+## Angular Frontend
 
-El frontend se encuentra en la carpeta `frontend/` e incluye:
+The frontend is located in the `frontend/` folder and includes:
 
-- Autenticación (login/register)
-- Gestión de proyectos
-- Gestión de tareas
-- Interceptor JWT
-- Guards de autenticación
+- Authentication (login/register)
+- Project management
+- Task management
+- JWT Interceptor
+- Auth Guards
 
-## Variables de Entorno
+## Environment Variables
 
 ```bash
 DB_HOST=localhost
-DB_PORT=3306
+DB_PORT=3307
 DB_NAME=mydb
 DB_USER=root
 DB_PASSWORD=Qwe.123*
 JWT_SECRET=mySecretKeyForProjectManagement1234567890123456789012345678901234567890
-CORS_ORIGINS=http://localhost:4200,http://localhost:3000
+CORS_ORIGINS=http://localhost
 ```
 
-## Autor
+## Author
 
-Sistema desarrollado como prueba técnica de empleabilidad.
+System developed as a technical employability test.
