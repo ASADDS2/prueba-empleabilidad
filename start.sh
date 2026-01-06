@@ -1,0 +1,15 @@
+#!/bin/bash
+echo "🚀 Starting Project Management System with Docker Compose..."
+docker-compose up --build -d
+echo "✅ Application started successfully!"
+echo ""
+echo "📊 Services available at:"
+echo "   - Frontend: http://localhost"
+echo "   - Backend API: http://localhost:8080"
+echo "   - Swagger UI: http://localhost:8080/swagger-ui.html"
+echo "   - Actuator Health: http://localhost:8080/actuator/health"
+echo "   - Prometheus: http://localhost:9090"
+echo "   - Grafana: http://localhost:3000 (admin/admin)"
+echo ""
+echo "📝 To view logs: ./logs.sh"
+echo "🛑 To stop: ./stop.sh"
